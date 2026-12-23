@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shinigami.shinigameat",
+      "sha256_cert_fingerprints": [
+        "7D:7E:D5:A4:2B:F9:51:25:50:55:65:E9:95:A3:82:98:03:6B:34:0A:BC:45:21:9D:76:3F:71:D0:6F:87:39:22"
+      ]
+    }
+  }
+]
