@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShinigaMEAT</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0f1115;color:#e9e9ee;display:flex;min-height:100vh;
+       align-items:center;justify-content:center;margin:0;text-align:center}
+  main{padding:24px;max-width:360px}
+  h1{font-size:24px;margin:0 0 8px}
+  p{color:#a9abb5;font-size:14px;line-height:1.5}
+  a.btn{display:block;margin:12px 0;padding:14px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px}
+  a.primary{background:#7c5cff;color:#fff}
+  a.secondary{background:#232633;color:#e9e9ee}
+</style>
+</head>
+<body>
+<main>
+  <h1>ShinigaMEAT</h1>
+  <p id="status">Membuka aplikasi…</p>
+  <a id="open" class="btn primary" href="#">Buka di aplikasi</a>
+  <a id="download" class="btn secondary"
+     href="https://github.com/kunanggg22/Shinigameat-Releases/releases/latest">Unduh APK</a>
+</main>
+<script>
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var open = document.getElementById('open');
+  var status = document.getElementById('status');
+  if (id) {
+    var intent = 'intent://series/' + encodeURIComponent(id) +
+      '#Intent;scheme=shinigameat;package=com.shinigami.shinigameat;end';
+    open.href = intent;
+    status.textContent = 'Mengalihkan ke aplikasi ShinigaMEAT…';
+    // Coba buka aplikasi lewat Chrome Intent; halaman ini tetap tampil kalau aplikasi tidak terpasang.
+    location.href = intent;
+    setTimeout(function () {
+      status.textContent = 'Belum punya aplikasinya? Unduh dulu APK di bawah, lalu buka lagi link ini.';
+    }, 1500);
+  } else {
+    open.href = 'https://kunanggg22.github.io/';
+    open.setAttribute('hidden', 'hidden');
+    status.textContent = 'Link series tidak lengkap.';
+  }
+</script>
+</body>
+</html>
